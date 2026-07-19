@@ -87,6 +87,31 @@
     viewer.addHandler('open', function() {
       viewer.viewport.goHome(true);
     });
+    // ===== PRIMER LOTE CLICKEABLE =====
+
+// Coordenadas del lote (las ajustaremos luego)
+const lote = document.createElement('div');
+lote.style.background = 'rgba(34,197,94,0.45)';
+lote.style.border = '3px solid #16a34a';
+lote.style.borderRadius = '10px';
+lote.style.cursor = 'pointer';
+lote.style.boxShadow = '0 0 0 2px rgba(255,255,255,0.35)';
+
+// Overlay sobre la imagen
+viewer.addOverlay({
+  element: lote,
+  location: new OpenSeadragon.Rect(0.42, 0.38, 0.06, 0.045)
+});
+
+// Popup de información
+lote.addEventListener('click', () => {
+  alert(
+    'LOTE A-12\\n\\n' +
+    'Estado: DISPONIBLE\\n' +
+    'Precio: S/ 45,000\\n' +
+    'Área: 120 m²'
+  );
+});
   </script>
 
 </body>
