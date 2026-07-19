@@ -104,13 +104,17 @@ viewer.addOverlay({
 });
 
 // Popup de información
-lote.addEventListener('click', () => {
-  alert(
-    'LOTE A-12\\n\\n' +
-    'Estado: DISPONIBLE\\n' +
-    'Precio: S/ 45,000\\n' +
-    'Área: 120 m²'
-  );
+// Hacer que el overlay reciba eventos
+new OpenSeadragon.MouseTracker({
+  element: lote,
+  clickHandler: function() {
+    alert(
+      'LOTE A-12\\n\\n' +
+      'Estado: DISPONIBLE\\n' +
+      'Precio: S/ 45,000\\n' +
+      'Área: 120 m²'
+    );
+  }
 });
   </script>
 
